@@ -1,0 +1,156 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Uno.Tests")]
+[assembly: System.Windows.Markup.XmlnsDefinition("http://reactiveui.net", "ReactiveUI.Uno")]
+namespace ReactiveUI.Builder
+{
+    public static class UnoReactiveUIBuilderExtensions
+    {
+        public static ReactiveUI.Primitives.Concurrency.ISequencer UnoMainThreadScheduler { get; }
+        extension(ReactiveUI.Builder.IReactiveUIBuilder builder)
+        {
+            public ReactiveUI.Builder.IReactiveUIBuilder WithDefaultIScreen() { }
+            public ReactiveUI.Builder.IReactiveUIBuilder WithUno(Microsoft.UI.Xaml.Window startupWindow) { }
+            public ReactiveUI.Builder.IReactiveUIBuilder WithUnoScheduler() { }
+        }
+    }
+}
+namespace ReactiveUI.Uno
+{
+    public class ActivationForViewFetcher : ReactiveUI.IActivationForViewFetcher
+    {
+        public ActivationForViewFetcher() { }
+        public System.IObservable<bool> GetActivationForView(ReactiveUI.Binding.IActivatableView view) { }
+        public int GetAffinityForView(System.Type view) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("AppBootstrapper: {Router}")]
+    public sealed class AppBootstrapper : ReactiveUI.ReactiveObject, ReactiveUI.IScreen
+    {
+        public AppBootstrapper() { }
+        public ReactiveUI.RoutingState Router { get; }
+    }
+    public class AutoDataTemplateBindingHook : ReactiveUI.Binding.IPropertyBindingHook
+    {
+        public AutoDataTemplateBindingHook() { }
+        public static System.Lazy<Microsoft.UI.Xaml.DataTemplate> DefaultItemTemplate { get; }
+        public bool ExecuteHook(object? source, object target, System.Func<ReactiveUI.Binding.IObservedChange<object, object>[]> getCurrentViewModelProperties, System.Func<ReactiveUI.Binding.IObservedChange<object, object>[]> getCurrentViewProperties, ReactiveUI.Binding.BindingDirection direction) { }
+    }
+    [System.Flags]
+    public enum BooleanToVisibilityHint
+    {
+        None = 0,
+        Inverse = 2,
+    }
+    public class BooleanToVisibilityTypeConverter : ReactiveUI.Binding.BindingTypeConverter<bool, Microsoft.UI.Xaml.Visibility>
+    {
+        public BooleanToVisibilityTypeConverter() { }
+        public override int GetAffinityForObjects() { }
+        public override bool TryConvert(bool from, object? conversionHint, out Microsoft.UI.Xaml.Visibility result) { }
+    }
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Uses reflection to find the DependencyProperty static fields and properties.")]
+    public class DependencyObjectObservableForProperty : ReactiveUI.Binding.ICreatesObservableForProperty, Splat.IEnableLogger
+    {
+        public DependencyObjectObservableForProperty() { }
+        public int GetAffinityForObject(System.Type type, string propertyName, bool beforeChanged) { }
+        public System.IObservable<ReactiveUI.Binding.IObservedChange<object, object?>> GetNotificationForProperty(object sender, System.Linq.Expressions.Expression expression, string propertyName, bool beforeChanged, bool suppressWarnings) { }
+    }
+    public class PlatformOperations : ReactiveUI.IPlatformOperations
+    {
+        public PlatformOperations() { }
+        public string? GetOrientation() { }
+    }
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The method uses reflection and may not work in AOT environments.")]
+    [System.Diagnostics.DebuggerDisplay("ReactivePage: {BindingRoot}")]
+    public class ReactivePage<TViewModel> : Microsoft.UI.Xaml.Controls.Page, ReactiveUI.Binding.IViewFor<TViewModel> where TViewModel : class
+    {
+        protected ReactivePage() { }
+        public static readonly Microsoft.UI.Xaml.DependencyProperty ViewModelProperty;
+        public TViewModel? BindingRoot { get; }
+        object? ReactiveUI.Binding.IViewFor.ViewModel { get; set; }
+        public TViewModel? ViewModel { get; set; }
+    }
+    public class ReactiveUIUnoDictionary : Microsoft.UI.Xaml.ResourceDictionary
+    {
+        [System.Diagnostics.CodeAnalysis.DynamicDependency(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.All, typeof(ReactiveUI.Uno.ViewModelViewHost))]
+        public ReactiveUIUnoDictionary() { }
+    }
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The method uses reflection and may not work in AOT environments.")]
+    [System.Diagnostics.DebuggerDisplay("ReactiveUserControl: {BindingRoot}")]
+    public class ReactiveUserControl<TViewModel> : Microsoft.UI.Xaml.Controls.UserControl, ReactiveUI.Binding.IViewFor<TViewModel> where TViewModel : class
+    {
+        protected ReactiveUserControl() { }
+        public static readonly Microsoft.UI.Xaml.DependencyProperty ViewModelProperty;
+        public TViewModel? BindingRoot { get; }
+        object? ReactiveUI.Binding.IViewFor.ViewModel { get; set; }
+        public TViewModel? ViewModel { get; set; }
+    }
+    public class Registrations : ReactiveUI.IWantsToRegisterStuff
+    {
+        public Registrations() { }
+        public void Register(ReactiveUI.IRegistrar registrar) { }
+    }
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The method uses reflection and may not work in AOT environments.")]
+    [System.Diagnostics.DebuggerDisplay("RoutedViewHost: {Router}")]
+    public class RoutedViewHost : ReactiveUI.Uno.TransitioningContentControl, ReactiveUI.Binding.IActivatableView, Splat.IEnableLogger
+    {
+        public RoutedViewHost() { }
+        public static readonly Microsoft.UI.Xaml.DependencyProperty DefaultContentProperty;
+        public static readonly Microsoft.UI.Xaml.DependencyProperty RouterProperty;
+        public static readonly Microsoft.UI.Xaml.DependencyProperty ViewContractObservableProperty;
+        public object DefaultContent { get; set; }
+        public ReactiveUI.RoutingState Router { get; set; }
+        public string? ViewContract { get; set; }
+        public System.IObservable<string?> ViewContractObservable { get; set; }
+        public ReactiveUI.Binding.IViewLocator? ViewLocator { get; set; }
+    }
+    public class TransitioningContentControl : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        public TransitioningContentControl() { }
+    }
+    public sealed class UnoDispatcherScheduler : ReactiveUI.Primitives.Concurrency.ISequencer
+    {
+        public UnoDispatcherScheduler(Windows.UI.Core.CoreDispatcher dispatcher) { }
+        public UnoDispatcherScheduler(Windows.UI.Core.CoreDispatcher dispatcher, Windows.UI.Core.CoreDispatcherPriority priority) { }
+        public Windows.UI.Core.CoreDispatcher Dispatcher { get; }
+        public System.DateTimeOffset Now { get; }
+        public Windows.UI.Core.CoreDispatcherPriority Priority { get; }
+        public long Timestamp { get; }
+        public static ReactiveUI.Uno.UnoDispatcherScheduler Current { get; }
+        public void Schedule(ReactiveUI.Primitives.Concurrency.IWorkItem item) { }
+        public void Schedule(ReactiveUI.Primitives.Concurrency.IWorkItem item, long dueTimestamp) { }
+        public System.IDisposable SchedulePeriodic<TState>(TState state, System.TimeSpan period, System.Func<TState, TState> action) { }
+    }
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The method uses reflection and may not work in AOT environments.")]
+    [System.Diagnostics.DebuggerDisplay("ViewModelViewHost: {ViewContractObservable}")]
+    public class ViewModelViewHost : ReactiveUI.Uno.TransitioningContentControl, ReactiveUI.Binding.IViewFor, Splat.IEnableLogger
+    {
+        [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The method uses reflection and may not work in AOT environments.")]
+        public ViewModelViewHost() { }
+        public static readonly Microsoft.UI.Xaml.DependencyProperty DefaultContentProperty;
+        public static readonly Microsoft.UI.Xaml.DependencyProperty ViewContractObservableProperty;
+        public static readonly Microsoft.UI.Xaml.DependencyProperty ViewModelProperty;
+        public object DefaultContent { get; set; }
+        public string? ViewContract { get; set; }
+        public System.IObservable<string?> ViewContractObservable { get; set; }
+        public ReactiveUI.Binding.IViewLocator? ViewLocator { get; set; }
+        public object? ViewModel { get; set; }
+    }
+    public class WinRTAppDataDriver : ReactiveUI.ISuspensionDriver
+    {
+        public WinRTAppDataDriver() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IObservable<ReactiveUI.Primitives.RxVoid> InvalidateState() { }
+        public System.IObservable<T?> LoadState<T>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo) { }
+        public System.IObservable<ReactiveUI.Primitives.RxVoid> SaveState<T>(T state, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo) { }
+    }
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static class WindowExtensions
+    {
+        public static void SetWindowIcon(this Microsoft.UI.Xaml.Window window) { }
+    }
+}
+namespace Uno.Resizetizer
+{
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static class __LegacyResizetizerSupport__
+    {
+    }
+}

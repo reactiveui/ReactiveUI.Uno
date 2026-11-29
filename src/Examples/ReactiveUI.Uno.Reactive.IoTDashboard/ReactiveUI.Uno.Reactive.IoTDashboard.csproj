@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>$(UnoExampleTargetFrameworks)</TargetFrameworks>
     <IsPackable>false</IsPackable>
+    <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <OutputType>Exe</OutputType>
