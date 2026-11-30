@@ -214,8 +214,8 @@ If a warning cannot be resolved without harming design, use suppression attribut
 ### Enforced Tooling
 
 * `.editorconfig` formatting/naming conventions
-* StyleCop analyzers (build fails on violations)
-* Roslynator analyzers
+* StyleSharp, PerformanceSharp and SecuritySharp analyzers (build fails on violations)
+* PublicApiSharp.Analyzers with a `PublicAPI/<tfm>/PublicAPI.txt` baseline per target framework in each shipped library
 * Analysis level: latest
 * Warnings treated as errors (notably nullable and CS4014)
 * **Public APIs require XML documentation**, including protected methods on public types.
@@ -241,7 +241,7 @@ If a specific file already follows a local style, adhere to existing file conven
 
 **No `#pragma warning disable`** in production code.
 
-* **StyleCop warnings (SA****) must be fixed**, never suppressed.
+* **StyleSharp warnings (SST****) must be fixed**, never suppressed.
 * **CA**** warnings may be suppressed only as a last resort** using `[SuppressMessage]` with clear justification.
 
 Example:

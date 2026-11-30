@@ -22,7 +22,6 @@ namespace ReactiveUI.Uno;
 /// <summary>
 /// Represents an object that schedules units of work on a <see cref="CoreDispatcher"/>.
 /// </summary>
-[CLSCompliant(false)]
 public sealed class UnoDispatcherScheduler : ISequencer
 {
     /// <summary>

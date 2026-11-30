@@ -1,0 +1,39 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ReactiveUI.Uno.Tests")]
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("Windows10.0.19041.0")]
+namespace ReactiveUI.Uno
+{
+    [System.Diagnostics.DebuggerDisplay("WinRTAppDataDriverUnsafe")]
+    public sealed class WinRTAppDataDriverUnsafe : ReactiveUI.IUnsafeSuspensionDriver
+    {
+        public WinRTAppDataDriverUnsafe() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IObservable<ReactiveUI.Primitives.RxVoid> InvalidateState() { }
+        [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("Implementations commonly use reflection-based serialization. Prefer LoadState<T>(JsonTypeInfo<T>) for trimming or AOT scenarios.")]
+        [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Implementations commonly use reflection-based serialization. Prefer LoadState<T>(JsonTypeInfo<T>) for trimming or AOT scenarios.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IObservable<object?> LoadState() { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IObservable<T?> LoadState<T>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo) { }
+        [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("Implementations commonly use reflection-based serialization. Prefer SaveState<T>(T, JsonTypeInfo<T>) for trimming or AOT scenarios.")]
+        [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Implementations commonly use reflection-based serialization. Prefer SaveState<T>(T, JsonTypeInfo<T>) for trimming or AOT scenarios.")]
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IObservable<ReactiveUI.Primitives.RxVoid> SaveState<T>(T state) { }
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        public System.IObservable<ReactiveUI.Primitives.RxVoid> SaveState<T>(T state, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo) { }
+    }
+}
+namespace ReactiveUI.Uno.Unsafe
+{
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static class WindowExtensions
+    {
+        public static void SetWindowIcon(this Microsoft.UI.Xaml.Window window) { }
+    }
+}
+namespace Uno.Resizetizer
+{
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static class __LegacyResizetizerSupport__
+    {
+    }
+}
