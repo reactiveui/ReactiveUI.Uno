@@ -12,7 +12,7 @@ namespace ReactiveUI.Uno.Tests.Activation;
 /// for determining view activation affinity and providing activation observables.
 /// </summary>
 [System.Diagnostics.DebuggerDisplay("ActivationForViewFetcherTests: {_sut}")]
-public class ActivationForViewFetcherTests
+public partial class ActivationForViewFetcherTests
 {
     /// <summary>The expected affinity for framework element views.</summary>
     private const int ExpectedAffinity = 10;

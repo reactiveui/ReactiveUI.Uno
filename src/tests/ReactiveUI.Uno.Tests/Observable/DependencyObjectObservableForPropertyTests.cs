@@ -12,7 +12,7 @@ namespace ReactiveUI.Uno.Tests.Observable;
 
 /// <summary>Contains tests for dependency property observable creation.</summary>
 [System.Diagnostics.DebuggerDisplay("DependencyObjectObservableForPropertyTests: {_sut}")]
-public class DependencyObjectObservableForPropertyTests
+public partial class DependencyObjectObservableForPropertyTests
 {
     /// <summary>The expected affinity for dependency object properties.</summary>
     private const int ExpectedDependencyObjectAffinity = 6;

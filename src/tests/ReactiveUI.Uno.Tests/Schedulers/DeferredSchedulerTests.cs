@@ -9,7 +9,7 @@ using ReactiveUI.Primitives.Concurrency;
 namespace ReactiveUI.Uno.Tests.Schedulers;
 
 /// <summary>Tests for <see cref="DeferredScheduler"/>.</summary>
-public class DeferredSchedulerTests
+public partial class DeferredSchedulerTests
 {
     /// <summary>The state supplied to scheduled test actions.</summary>
     private const string ExpectedScheduledState = "state";
