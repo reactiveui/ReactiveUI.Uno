@@ -109,7 +109,9 @@ public sealed class WinRTAppDataDriverUnsafe : IUnsafeSuspensionDriver
             throw new InvalidDataException("Persisted state is missing a type header.");
         }
 
-        var typeName = content[..line].TrimEnd('\r');
+        // SaveState writes through StreamWriter(Encoding.UTF8), which emits a byte order mark. Decoders that do not
+        // strip it leave U+FEFF on the first header character, and Type.GetType then fails to resolve the name.
+        var typeName = content[..line].TrimEnd('\r').TrimStart((char)0xFEFF);
         if (string.IsNullOrWhiteSpace(typeName))
         {
             throw new InvalidDataException("Persisted state has an empty type header.");
