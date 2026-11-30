@@ -1,0 +1,14 @@
+Third-party notices for ReactiveUI.Uno
+
+ReactiveUI.Uno is licensed under the MIT License in the LICENSE file. This
+file lists the third-party files kept in the repository.
+
+-------------------------------------------------------------------------------
+
+dotnet-install.sh
+
+dotnet-install.sh is Microsoft's .NET install script
+(https://github.com/dotnet/install-scripts), released under the MIT License.
+The file keeps its own copyright notice.
+
+    Copyright (c) .NET Foundation and Contributors
