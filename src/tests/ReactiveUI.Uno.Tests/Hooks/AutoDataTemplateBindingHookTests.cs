@@ -10,7 +10,7 @@ using TUnit.Core;
 namespace ReactiveUI.Uno.Tests;
 
 /// <summary>Tests the behavior of <see cref="AutoDataTemplateBindingHook"/>.</summary>
-public class AutoDataTemplateBindingHookTests
+public partial class AutoDataTemplateBindingHookTests
 {
     /// <summary>Validates that ExecuteHook throws when getCurrentViewProperties is null.</summary>
     /// <returns>A task that represents the asynchronous test.</returns>
