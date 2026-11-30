@@ -458,5 +458,8 @@ test_results/
 # Claude Settings
 .claude/
 
-# Project specific
+# Operating system files
 .DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
