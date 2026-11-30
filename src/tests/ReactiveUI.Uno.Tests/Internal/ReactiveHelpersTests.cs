@@ -17,7 +17,7 @@ using TUnit.Core;
 namespace ReactiveUI.Uno.Tests.Internal;
 
 /// <summary>Contains tests for property observables and activation wiring.</summary>
-public class ReactiveHelpersTests
+public partial class ReactiveHelpersTests
 {
     /// <summary>The initial test property value.</summary>
     private const string InitialValue = "InitialValue";

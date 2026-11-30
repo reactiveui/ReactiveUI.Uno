@@ -15,7 +15,7 @@ namespace ReactiveUI.Uno.Tests.Converters;
 
 /// <summary>Unit tests for BooleanToVisibilityTypeConverter.</summary>
 [System.Diagnostics.DebuggerDisplay("BooleanToVisibilityTypeConverterTests: {_sut}")]
-public class BooleanToVisibilityTypeConverterTests
+public partial class BooleanToVisibilityTypeConverterTests
 {
     /// <summary>The expected conversion affinity.</summary>
     private const int ExpectedAffinity = 2;

@@ -13,6 +13,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\ReactiveUI.Uno.Reactive\ReactiveUI.Uno.Reactive.csproj" SetTargetFramework="TargetFramework=$(TargetFramework)" />
     <ProjectReference Include="..\..\ReactiveUI.Uno.Unsafe.Reactive\ReactiveUI.Uno.Unsafe.Reactive.csproj" SetTargetFramework="TargetFramework=$(TargetFramework)" />
   </ItemGroup>
