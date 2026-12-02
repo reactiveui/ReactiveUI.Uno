@@ -194,9 +194,9 @@ public sealed class PlanStepViewModel : WizardStepViewModel
     {
         var planFits = this.WhenAnyValue(static vm => vm.SelectedPlan)
             .CombineLatest(company.WhenAnyValue(static c => c.TeamSize), static (plan, size) => !plan.IsFree || size <= InputRules.FreePlanSeatLimit);
-        _ = this.ValidationRule(vm => vm.SelectedPlan, planFits, "The free plan has up to 5 seats. Pick Team or Business for a larger team.");
+        Validate(nameof(SelectedPlan), planFits, "The free plan has up to 5 seats. Pick Team or Business for a larger team.");
         var codeAccepted = this.WhenAnyValue(static vm => vm.Promo, static promo => promo.State != PromoLookupState.Rejected);
-        _ = this.ValidationRule(vm => vm.PromoCode, codeAccepted, "That promotion code is not valid.");
+        Validate(nameof(PromoCode), codeAccepted, "That promotion code is not valid.");
     }
 
     /// <summary>Adds the card rules. They only apply to a paid plan.</summary>
@@ -205,12 +205,12 @@ public sealed class PlanStepViewModel : WizardStepViewModel
         var paid = this.WhenAnyValue(static vm => vm.SelectedPlan, static plan => !plan.IsFree);
 
         var numberOk = paid.CombineLatest(this.WhenAnyValue(static vm => vm.CardNumber), static (isPaid, card) => !isPaid || InputRules.IsCardNumber(card));
-        _ = this.ValidationRule(vm => vm.CardNumber, numberOk, "Enter a valid card number.");
+        Validate(nameof(CardNumber), numberOk, "Enter a valid card number.");
 
         var expiryOk = paid.CombineLatest(this.WhenAnyValue(static vm => vm.CardExpiry), (isPaid, expiry) => !isPaid || InputRules.IsExpiry(expiry, _timeProvider.GetUtcNow()));
-        _ = this.ValidationRule(vm => vm.CardExpiry, expiryOk, "Enter a card expiry that is not in the past, as MM/YY.");
+        Validate(nameof(CardExpiry), expiryOk, "Enter a card expiry that is not in the past, as MM/YY.");
 
         var codeOk = paid.CombineLatest(this.WhenAnyValue(static vm => vm.SecurityCode), static (isPaid, code) => !isPaid || InputRules.IsSecurityCode(code));
-        _ = this.ValidationRule(vm => vm.SecurityCode, codeOk, "Enter the 3 or 4 digit security code.");
+        Validate(nameof(SecurityCode), codeOk, "Enter the 3 or 4 digit security code.");
     }
 }

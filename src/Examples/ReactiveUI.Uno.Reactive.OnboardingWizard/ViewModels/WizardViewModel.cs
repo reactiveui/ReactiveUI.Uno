@@ -20,6 +20,9 @@ public sealed class WizardViewModel : ReactiveObject, IActivatableViewModel, IDi
     /// <summary>Stores the store that saves the progress.</summary>
     private readonly OnboardingProgressStore _store;
 
+    /// <summary>Stores the ordered steps for routing and progress.</summary>
+    private readonly List<WizardStepViewModel> _steps;
+
     /// <summary>Stores the pipeline subscriptions.</summary>
     private readonly CompositeDisposable _subscriptions = [];
 
@@ -58,14 +61,15 @@ public sealed class WizardViewModel : ReactiveObject, IActivatableViewModel, IDi
         TeamStepViewModel team = new(screen);
         PlanStepViewModel plan = new(screen, service, company, timeProvider);
         Review = new(screen, service, [account, company, team, plan], plan);
-        Steps = [account, company, team, plan, Review];
+        _steps = [account, company, team, plan, Review];
+        Steps = _steps.AsReadOnly();
 
         _currentStep = Router.CurrentViewModel.Select(static page => page as WizardStepViewModel).ToProperty(this, static vm => vm.CurrentStep);
         _viewContract = this.WhenAnyValue(static vm => vm.UseCompactLayout)
             .Select(static compact => compact ? CompactContract : StandardContract)
             .ToProperty(this, static vm => vm.ViewContract, StandardContract);
 
-        var position = this.WhenAnyValue(static vm => vm.CurrentStep).Select(step => step is null ? 0 : Steps.IndexOf(step) + 1);
+        var position = this.WhenAnyValue(static vm => vm.CurrentStep).Select(step => step is null ? 0 : _steps.IndexOf(step) + 1);
         _progressText = position.Select(DescribePosition).ToProperty(this, static vm => vm.ProgressText, string.Empty);
         _progressFraction = position.Select(number => (double)number / Steps.Count).ToProperty(this, static vm => vm.ProgressFraction);
 
@@ -192,7 +196,7 @@ public sealed class WizardViewModel : ReactiveObject, IActivatableViewModel, IDi
     /// <returns>The progress.</returns>
     private OnboardingProgress CollectProgress()
     {
-        var index = CurrentStep is { } step ? Steps.IndexOf(step) : 0;
+        var index = CurrentStep is { } step ? _steps.IndexOf(step) : 0;
         return Steps.Aggregate(OnboardingProgress.Empty with { StepIndex = index }, static (progress, step) => step.Capture(progress));
     }
 
@@ -200,7 +204,7 @@ public sealed class WizardViewModel : ReactiveObject, IActivatableViewModel, IDi
     /// <returns>A sequence that completes when the navigation is done.</returns>
     private IObservable<Unit> GoToNextStep()
     {
-        var index = CurrentStep is { } step ? Steps.IndexOf(step) : 0;
+        var index = CurrentStep is { } step ? _steps.IndexOf(step) : 0;
         return Router.Navigate.Execute(Steps[index + 1]).Select(static _ => Unit.Default);
     }
 
@@ -256,7 +260,7 @@ public sealed class WizardViewModel : ReactiveObject, IActivatableViewModel, IDi
         _ = await Router.NavigateAndReset.Execute(Steps[0]).ToTask(cancellationToken).ConfigureAwait(true);
 
         // Passwords and card details are not saved, so the person stops at the first step that is not valid again.
-        for (var index = 1; index <= saved.StepIndex && Steps[index - 1].ValidationContext.IsValid; index++)
+        for (var index = 1; index <= saved.StepIndex && Steps[index - 1].IsValid; index++)
         {
             _ = await Router.Navigate.Execute(Steps[index]).ToTask(cancellationToken).ConfigureAwait(true);
         }

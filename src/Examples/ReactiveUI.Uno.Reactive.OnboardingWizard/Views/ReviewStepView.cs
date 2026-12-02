@@ -73,6 +73,6 @@ public sealed partial class ReviewStepView : WizardStepViewBase<ReviewStepViewMo
     {
         _ = this.Bind(ViewModel, static vm => vm.AcceptTerms, static view => view.TermsBox.IsChecked, static accepted => accepted, static isChecked => isChecked == true).DisposeWith(disposables);
         _ = this.BindCommand(ViewModel, static vm => vm.Provision, static view => view.CreateButton).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.AcceptTerms, view => view.TermsError.Text).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(ReviewStepViewModel.AcceptTerms), message => TermsError.Text = message).DisposeWith(disposables);
     }
 }

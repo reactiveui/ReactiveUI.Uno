@@ -21,14 +21,14 @@ public sealed class AccountStepViewModel : WizardStepViewModel
     public AccountStepViewModel(IScreen hostScreen)
         : base(hostScreen, "Your account", "account")
     {
-        _ = this.ValidationRule(vm => vm.FullName, InputRules.IsName, "Enter your full name.");
-        _ = this.ValidationRule(vm => vm.Email, InputRules.IsEmail, "Enter a valid email address.");
-        _ = this.ValidationRule(
-            vm => vm.Password,
-            static password => InputRules.PasswordScore(password) == InputRules.StrongPasswordScore,
+        Validate(nameof(FullName), this.WhenAnyValue(static vm => vm.FullName, InputRules.IsName), "Enter your full name.");
+        Validate(nameof(Email), this.WhenAnyValue(static vm => vm.Email, InputRules.IsEmail), "Enter a valid email address.");
+        Validate(
+            nameof(Password),
+            this.WhenAnyValue(static vm => vm.Password, static password => InputRules.PasswordScore(password) == InputRules.StrongPasswordScore),
             "Use at least 12 characters with upper case, lower case and a number.");
-        _ = this.ValidationRule(
-            vm => vm.ConfirmPassword,
+        Validate(
+            nameof(ConfirmPassword),
             this.WhenAnyValue(static vm => vm.Password, static vm => vm.ConfirmPassword, InputRules.SameSecret),
             "The passwords do not match.");
 

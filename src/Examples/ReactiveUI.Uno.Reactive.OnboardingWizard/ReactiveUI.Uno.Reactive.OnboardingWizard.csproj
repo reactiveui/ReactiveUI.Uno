@@ -54,8 +54,6 @@
   <ItemGroup>
     <PackageReference Include="ReactiveUI.Reactive" />
     <PackageReference Include="ReactiveUI.Primitives.Reactive" />
-    <PackageReference Include="ReactiveUI.Validation.Reactive" />
-    <PackageReference Include="DynamicData" />
   </ItemGroup>
 
   <ItemGroup>
@@ -73,8 +71,6 @@
     <Using Include="Microsoft.UI.Xaml" />
     <Using Include="Microsoft.UI.Xaml.Controls" />
     <Using Include="Microsoft.UI.Xaml.Media" />
-    <Using Include="DynamicData" />
-    <Using Include="DynamicData.Binding" />
     <Using Include="ReactiveUI" />
     <Using Include="ReactiveUI.Builder" />
     <Using Include="ReactiveUI.Reactive" />
@@ -85,10 +81,6 @@
     <Using Include="ReactiveUI.Primitives.Reactive.Concurrency" />
     <Using Include="ReactiveUI.Primitives.Reactive.Disposables" />
     <Using Include="ReactiveUI.Uno.Reactive" />
-    <Using Include="ReactiveUI.Validation.Reactive" />
-    <Using Include="ReactiveUI.Validation.Reactive.Abstractions" />
-    <Using Include="ReactiveUI.Validation.Reactive.Extensions" />
-    <Using Include="ReactiveUI.Validation.Reactive.Helpers" />
     <Using Include="Splat" />
     <Using Include="System.Reactive.Subjects" />
     <Using Include="System.Reactive.Unit" Alias="Unit" />

@@ -12,7 +12,7 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationPublisher>ReactiveUI and Contributors</ApplicationPublisher>
-    <Description>ReactiveUI.Uno.Reactive team sprint board sample powered by Uno Platform and DynamicData.</Description>
+    <Description>ReactiveUI.Uno.Reactive team sprint board sample powered by Uno Platform and ReactiveUI Primitives.</Description>
     <UnoFeatures>
       Hosting;
       Logging;
@@ -54,7 +54,6 @@
   <ItemGroup>
     <PackageReference Include="ReactiveUI.Reactive" />
     <PackageReference Include="ReactiveUI.Primitives.Reactive" />
-    <PackageReference Include="DynamicData" />
   </ItemGroup>
 
   <ItemGroup>
@@ -76,8 +75,6 @@
     <Using Include="Microsoft.UI.Xaml" />
     <Using Include="Microsoft.UI.Xaml.Controls" />
     <Using Include="Microsoft.UI.Xaml.Media" />
-    <Using Include="DynamicData" />
-    <Using Include="DynamicData.Binding" />
     <Using Include="ReactiveUI" />
     <Using Include="ReactiveUI.Builder" />
     <Using Include="ReactiveUI.Reactive" />

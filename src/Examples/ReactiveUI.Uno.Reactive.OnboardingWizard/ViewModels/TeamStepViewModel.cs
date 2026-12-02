@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.ObjectModel;
+using ReactiveUI.Primitives.Signals;
 using ReactiveUI.Uno.Reactive.OnboardingWizard.Models;
 
 namespace ReactiveUI.Uno.Reactive.OnboardingWizard.ViewModels;
@@ -15,34 +16,30 @@ public sealed class TeamStepViewModel : WizardStepViewModel
     private const int MaximumInvites = 20;
 
     /// <summary>Stores the invites by row.</summary>
-    private readonly SourceList<InviteViewModel> _invites = new();
+    private readonly ObservableCollection<InviteViewModel> _invites = [];
 
-    /// <summary>Stores the invites the view shows.</summary>
-    private readonly ReadOnlyObservableCollection<InviteViewModel> _inviteRows;
-
-    /// <summary>Stores the pipeline subscriptions.</summary>
-    private readonly CompositeDisposable _subscriptions = [];
+    /// <summary>Signals when invite rows are added, removed or restored.</summary>
+    private readonly BehaviorSignal<Unit> _inviteMembershipChanged = new(Unit.Default);
 
     /// <summary>Initializes a new instance of the <see cref="TeamStepViewModel"/> class.</summary>
     /// <param name="hostScreen">The screen that hosts the route.</param>
     public TeamStepViewModel(IScreen hostScreen)
         : base(hostScreen, "Invite your team", "team")
     {
-        _subscriptions.Add(_invites.Connect().ObserveOn(ReactiveUI.Reactive.RxSchedulers.MainThreadScheduler).Bind(out _inviteRows).Subscribe());
+        Invites = new(_invites);
 
-        // Every edit of an address re-runs the rule, so a half typed or repeated address blocks the step.
-        var rowsAreValid = _invites.Connect()
-            .AutoRefresh(static invite => invite.Email)
-            .QueryWhenChanged(AllValidAndUnique)
-            .StartWith(true);
-        _ = this.ValidationRule(vm => vm.Invites, rowsAreValid, "Every invite needs a valid email address that is not repeated.");
+        // Observe only the current rows so edits to removed invites cannot change step validation.
+        Edited = Observable.Switch(_inviteMembershipChanged.Select(_ => Observable.Merge(_invites.Select(static invite =>
+            invite.WhenAnyValue(static row => row.Email).Skip(1).Select(static _ => Unit.Default))).StartWith(Unit.Default)));
+        var rowsAreValid = Edited.Select(_ => AllValidAndUnique(_invites));
+        Validate(nameof(Invites), rowsAreValid, "Every invite needs a valid email address that is not repeated.");
 
-        var canAdd = _invites.CountChanged.Select(static count => count < MaximumInvites);
-        AddInvite = ReactiveCommand.Create(() => _invites.Add(CreateRow(string.Empty)), canAdd);
+        var canAdd = _inviteMembershipChanged.Select(_ => _invites.Count < MaximumInvites);
+        AddInvite = ReactiveCommand.Create(AddRow, canAdd);
     }
 
     /// <summary>Gets the rows the person edits.</summary>
-    public ReadOnlyObservableCollection<InviteViewModel> Invites => _inviteRows;
+    public ReadOnlyObservableCollection<InviteViewModel> Invites { get; }
 
     /// <summary>Gets the roles an invited person can get.</summary>
     public IReadOnlyList<InviteRole> Roles { get; } = [.. Enum.GetValues<InviteRole>()];
@@ -51,8 +48,7 @@ public sealed class TeamStepViewModel : WizardStepViewModel
     public ReactiveCommand<Unit, Unit> AddInvite { get; }
 
     /// <inheritdoc/>
-    public override IObservable<Unit> Edited =>
-        _invites.Connect().AutoRefresh(static invite => invite.Email).Select(static _ => Unit.Default);
+    public override IObservable<Unit> Edited { get; }
 
     /// <inheritdoc/>
     public override OnboardingProgress Capture(OnboardingProgress progress)
@@ -61,7 +57,7 @@ public sealed class TeamStepViewModel : WizardStepViewModel
 
         return progress with
         {
-            InviteEmails = [.. _invites.Items.Select(static invite => invite.Email.Trim()).Where(static email => email.Length != 0)],
+            InviteEmails = [.. _invites.Select(static invite => invite.Email.Trim()).Where(static email => email.Length != 0)],
         };
     }
 
@@ -70,23 +66,35 @@ public sealed class TeamStepViewModel : WizardStepViewModel
     {
         ArgumentNullException.ThrowIfNull(progress);
 
-        _invites.Edit(list =>
+        var previous = _invites.ToArray();
+        _invites.Clear();
+        foreach (var email in progress.InviteEmails)
         {
-            list.Clear();
-            list.AddRange(progress.InviteEmails.Select(CreateRow));
-        });
+            _invites.Add(CreateRow(email));
+        }
+
+        _inviteMembershipChanged.OnNext(Unit.Default);
+        foreach (var invite in previous)
+        {
+            invite.Dispose();
+        }
     }
 
     /// <inheritdoc/>
     protected override void Dispose(bool disposing)
     {
-        if (disposing)
+        base.Dispose(disposing);
+
+        if (!disposing)
         {
-            _subscriptions.Dispose();
-            _invites.Dispose();
+            return;
         }
 
-        base.Dispose(disposing);
+        _inviteMembershipChanged.Dispose();
+        foreach (var invite in _invites)
+        {
+            invite.Dispose();
+        }
     }
 
     /// <summary>Checks that every address is valid and that none is used twice.</summary>
@@ -101,5 +109,25 @@ public sealed class TeamStepViewModel : WizardStepViewModel
     /// <summary>Creates a row that removes itself from the list.</summary>
     /// <param name="email">The email address to start with.</param>
     /// <returns>The row.</returns>
-    private InviteViewModel CreateRow(string email) => new(email, row => _invites.Remove(row));
+    private InviteViewModel CreateRow(string email) => new(email, RemoveRow);
+
+    /// <summary>Adds an empty invite and refreshes the validation and command streams.</summary>
+    private void AddRow()
+    {
+        _invites.Add(CreateRow(string.Empty));
+        _inviteMembershipChanged.OnNext(Unit.Default);
+    }
+
+    /// <summary>Removes an invite if it still belongs to the step.</summary>
+    /// <param name="row">The row to remove.</param>
+    private void RemoveRow(InviteViewModel row)
+    {
+        if (!_invites.Remove(row))
+        {
+            return;
+        }
+
+        _inviteMembershipChanged.OnNext(Unit.Default);
+        row.Dispose();
+    }
 }

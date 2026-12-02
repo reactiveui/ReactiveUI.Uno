@@ -91,9 +91,8 @@ public sealed partial class CompanyStepView : WizardStepViewBase<CompanyStepView
     {
         _ = this.OneWayBind(ViewModel, static vm => vm.AddressStatus, static view => view.AddressStatusText.Text, DescribeAddress).DisposeWith(disposables);
 
-        _ = this.BindValidation(ViewModel, vm => vm.CompanyName, view => view.CompanyError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.WorkspaceSlug, view => view.AddressError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.Region, view => view.RegionError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.TeamSize, view => view.TeamSizeError.Text).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(CompanyStepViewModel.CompanyName), message => CompanyError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(CompanyStepViewModel.WorkspaceSlug), message => AddressError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(CompanyStepViewModel.TeamSize), message => TeamSizeError.Text = message).DisposeWith(disposables);
     }
 }

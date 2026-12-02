@@ -37,13 +37,22 @@ public sealed class CompanyStepViewModel : WizardStepViewModel
             .ObserveOn(ReactiveUI.Reactive.RxSchedulers.MainThreadScheduler)
             .ToProperty(this, static vm => vm.AddressStatus);
 
-        _ = this.ValidationRule(vm => vm.CompanyName, InputRules.IsName, "Enter your company name.");
-        _ = this.ValidationRule(vm => vm.WorkspaceSlug, InputRules.IsSlug, "Use 3 to 30 lower case letters, digits or hyphens. Start and end with a letter or digit.");
-        _ = this.ValidationRule(
-            vm => vm.WorkspaceSlug,
-            this.WhenAnyValue(static vm => vm.AddressStatus, static status => status != AddressStatus.Taken),
-            "That workspace address is taken. Try another one.");
-        _ = this.ValidationRule(vm => vm.TeamSize, static size => size >= 1 && size <= InputRules.MaximumTeamSize && double.IsInteger(size), "Enter a team size from 1 to 500.");
+        Validate(nameof(CompanyName), this.WhenAnyValue(static vm => vm.CompanyName, InputRules.IsName), "Enter your company name.");
+        Validate(
+            nameof(WorkspaceSlug),
+            this.WhenAnyValue(static vm => vm.WorkspaceSlug, static vm => vm.AddressStatus, static (slug, status) =>
+            {
+                if (!InputRules.IsSlug(slug))
+                {
+                    return "Use 3 to 30 lower case letters, digits or hyphens. Start and end with a letter or digit.";
+                }
+
+                return status == AddressStatus.Taken ? "That workspace address is taken. Try another one." : string.Empty;
+            }));
+        Validate(
+            nameof(TeamSize),
+            this.WhenAnyValue(static vm => vm.TeamSize, static size => size >= 1 && size <= InputRules.MaximumTeamSize && double.IsInteger(size)),
+            "Enter a team size from 1 to 500.");
 
         // The address follows the company name until the person types their own.
         _ = this.WhenAnyValue(static vm => vm.CompanyName).Subscribe(SuggestAddress);

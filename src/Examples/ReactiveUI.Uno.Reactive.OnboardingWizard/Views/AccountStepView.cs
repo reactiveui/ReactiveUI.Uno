@@ -80,9 +80,9 @@ public sealed partial class AccountStepView : WizardStepViewBase<AccountStepView
         _ = this.OneWayBind(ViewModel, static vm => vm.StrengthFraction, static view => view.StrengthMeter.Value).DisposeWith(disposables);
         _ = this.OneWayBind(ViewModel, static vm => vm.StrengthText, static view => view.StrengthText.Text).DisposeWith(disposables);
 
-        _ = this.BindValidation(ViewModel, vm => vm.FullName, view => view.NameError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.Email, view => view.EmailError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.Password, view => view.PasswordError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.ConfirmPassword, view => view.ConfirmError.Text).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(AccountStepViewModel.FullName), message => NameError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(AccountStepViewModel.Email), message => EmailError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(AccountStepViewModel.Password), message => PasswordError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(AccountStepViewModel.ConfirmPassword), message => ConfirmError.Text = message).DisposeWith(disposables);
     }
 }

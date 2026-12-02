@@ -157,10 +157,10 @@ public sealed partial class PlanStepView : WizardStepViewBase<PlanStepViewModel>
         _ = this.OneWayBind(ViewModel, static vm => vm.Promo, static view => view.PromoStatusText.Text, DescribePromo).DisposeWith(disposables);
         _ = this.OneWayBind(ViewModel, static vm => vm.SelectedPlan, static view => view.CardPanel.Visibility, CardVisibility).DisposeWith(disposables);
 
-        _ = this.BindValidation(ViewModel, vm => vm.SelectedPlan, view => view.PlanError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.PromoCode, view => view.PromoError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.CardNumber, view => view.CardNumberError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.CardExpiry, view => view.ExpiryError.Text).DisposeWith(disposables);
-        _ = this.BindValidation(ViewModel, vm => vm.SecurityCode, view => view.SecurityError.Text).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(PlanStepViewModel.SelectedPlan), message => PlanError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(PlanStepViewModel.PromoCode), message => PromoError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(PlanStepViewModel.CardNumber), message => CardNumberError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(PlanStepViewModel.CardExpiry), message => ExpiryError.Text = message).DisposeWith(disposables);
+        _ = ViewModel?.BindError(nameof(PlanStepViewModel.SecurityCode), message => SecurityError.Text = message).DisposeWith(disposables);
     }
 }

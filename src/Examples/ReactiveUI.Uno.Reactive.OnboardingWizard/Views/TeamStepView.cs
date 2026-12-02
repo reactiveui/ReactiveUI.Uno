@@ -27,7 +27,7 @@ public sealed partial class TeamStepView : WizardStepViewBase<TeamStepViewModel>
         {
             _ = this.OneWayBind(ViewModel, static vm => vm.Invites, static view => view.InviteList.ItemsSource).DisposeWith(disposables);
             _ = this.BindCommand(ViewModel, static vm => vm.AddInvite, static view => view.AddButton).DisposeWith(disposables);
-            _ = this.BindValidation(ViewModel, vm => vm.Invites, view => view.InvitesError.Text).DisposeWith(disposables);
+            _ = ViewModel?.BindError(nameof(TeamStepViewModel.Invites), message => InvitesError.Text = message).DisposeWith(disposables);
         });
     }
 

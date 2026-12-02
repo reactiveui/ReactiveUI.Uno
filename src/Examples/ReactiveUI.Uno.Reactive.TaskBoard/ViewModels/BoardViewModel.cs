@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.ObjectModel;
+using ReactiveUI.Primitives.Signals;
 using ReactiveUI.Uno.Reactive.TaskBoard.Models;
 using ReactiveUI.Uno.Reactive.TaskBoard.Services;
 
@@ -31,13 +32,13 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
     private readonly Dictionary<string, TeamMember> _team;
 
     /// <summary>Stores every card by identifier.</summary>
-    private readonly SourceCache<WorkItemViewModel, int> _cards = new(static card => card.Id);
+    private readonly Dictionary<int, WorkItemViewModel> _cards = [];
+
+    /// <summary>Signals when the board adds or replaces cards.</summary>
+    private readonly BehaviorSignal<Unit> _cardMembershipChanged = new(Unit.Default);
 
     /// <summary>Stores the pipeline subscriptions.</summary>
     private readonly CompositeDisposable _subscriptions = [];
-
-    /// <summary>Stores the helper behind <see cref="SummaryText"/>.</summary>
-    private readonly ObservableAsPropertyHelper<string> _summaryText;
 
     /// <summary>Stores the helper behind <see cref="IsLoading"/>.</summary>
     private readonly ObservableAsPropertyHelper<bool> _isLoading;
@@ -79,36 +80,13 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
         SimulateLag = ReactiveCommand.CreateFromTask(SimulateLagAsync);
         ClearFilters = ReactiveCommand.Create(ResetFilters);
 
-        var filter = this.WhenAnyValue(
-            static board => board.SearchText,
-            static board => board.SelectedAssignee,
-            static board => board.ShowBlockedOnly,
-            BuildFilter);
-        var comparer = this.WhenAnyValue(static board => board.SortMode).Select(BuildComparer);
-
-        // AutoRefresh re-runs the filters and sorts whenever a card replaces its stored item, so a move or a
-        // teammate's edit repositions the card without removing and adding it.
-        var visibleCards = _cards.Connect()
-            .AutoRefresh(static card => card.Model)
-            .Filter(filter);
-
         Columns =
         [
-            new(WorkItemStatus.Backlog, "Backlog", visibleCards, comparer),
-            new(WorkItemStatus.InProgress, "In progress", visibleCards, comparer),
-            new(WorkItemStatus.InReview, "In review", visibleCards, comparer),
-            new(WorkItemStatus.Done, "Done", visibleCards, comparer),
+            new(WorkItemStatus.Backlog, "Backlog"),
+            new(WorkItemStatus.InProgress, "In progress"),
+            new(WorkItemStatus.InReview, "In review"),
+            new(WorkItemStatus.Done, "Done"),
         ];
-
-        _summaryText = _cards.Connect()
-            .AutoRefresh(static card => card.Model)
-            .Select(static _ => Unit.Default)
-            .CombineLatest(
-                visibleCards.QueryWhenChanged(static query => query.Count),
-                static (_, visible) => visible)
-            .Select(BuildSummary)
-            .ObserveOn(ReactiveUI.Reactive.RxSchedulers.MainThreadScheduler)
-            .ToProperty(this, static board => board.SummaryText, string.Empty);
 
         _isLoading = Load.IsExecuting
             .ToProperty(this, static board => board.IsLoading);
@@ -162,7 +140,11 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
     public bool IsLoading => _isLoading.Value;
 
     /// <summary>Gets the text that summarizes the visible cards.</summary>
-    public string SummaryText => _summaryText.Value;
+    public string SummaryText
+    {
+        get;
+        private set => this.RaiseAndSetIfChanged(ref field, value);
+    } = string.Empty;
 
     /// <summary>Gets or sets the search text.</summary>
     public string SearchText
@@ -216,15 +198,9 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
     /// <inheritdoc/>
     public void Dispose()
     {
-        _summaryText.Dispose();
         _isLoading.Dispose();
         _subscriptions.Dispose();
-        foreach (var column in Columns)
-        {
-            column.Dispose();
-        }
-
-        _cards.Dispose();
+        _cardMembershipChanged.Dispose();
     }
 
     /// <summary>Builds the card filter from the filter controls.</summary>
@@ -256,36 +232,22 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
             var id => string.Equals(card.Owner, id, StringComparison.Ordinal),
         };
 
-    /// <summary>Builds the card order for a sort mode.</summary>
-    /// <param name="mode">The sort mode.</param>
-    /// <returns>The comparer that orders cards inside a column.</returns>
-    private static IComparer<WorkItemViewModel> BuildComparer(BoardSortMode mode) => mode switch
-    {
-        BoardSortMode.DueDate => SortExpressionComparer<WorkItemViewModel>
-            .Ascending(static card => card.DueOn ?? DateOnly.MaxValue)
-            .ThenByDescending(static card => card.Priority)
-            .ThenByAscending(static card => card.Id),
-        BoardSortMode.Points => SortExpressionComparer<WorkItemViewModel>
-            .Descending(static card => card.Points)
-            .ThenByDescending(static card => card.Priority)
-            .ThenByAscending(static card => card.Id),
-        BoardSortMode.Recent => SortExpressionComparer<WorkItemViewModel>
-            .Descending(static card => card.UpdatedAt)
-            .ThenByAscending(static card => card.Id),
-        _ => SortExpressionComparer<WorkItemViewModel>
-            .Descending(static card => card.Priority)
-            .ThenByAscending(static card => card.DueOn ?? DateOnly.MaxValue)
-            .ThenByAscending(static card => card.Id),
-    };
-
-    /// <summary>Connects the workload, offline, teammate-change and error pipelines.</summary>
+    /// <summary>Connects board updates, teammate changes and command errors.</summary>
     private void ConnectSubscriptions()
     {
-        _subscriptions.Add(_cards.Connect()
-            .AutoRefresh(static card => card.Model)
-            .QueryWhenChanged()
+        // Switch drops subscriptions to replaced cards before observing their replacements.
+        var cardChanges = Observable.Switch(_cardMembershipChanged.Select(_ => Observable.Merge(_cards.Values.Select(static card =>
+            card.WhenAnyValue(static item => item.Model).Skip(1).Select(static _ => Unit.Default))).StartWith(Unit.Default)));
+        var filterChanges = this.WhenAnyValue(
+            static board => board.SearchText,
+            static board => board.SelectedAssignee,
+            static board => board.ShowBlockedOnly,
+            static (_, _, _) => Unit.Default).Skip(1);
+        var sortChanges = this.WhenAnyValue(static board => board.SortMode).Skip(1).Select(static _ => Unit.Default);
+
+        _subscriptions.Add(Observable.Merge(cardChanges, filterChanges, sortChanges)
             .ObserveOn(ReactiveUI.Reactive.RxSchedulers.MainThreadScheduler)
-            .Subscribe(UpdateWorkloads));
+            .Subscribe(_ => RefreshBoard()));
 
         _subscriptions.Add(this.WhenAnyValue(static board => board.IsOffline)
             .Subscribe(offline => _service.IsOffline = offline));
@@ -303,24 +265,36 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
             .Subscribe(exception => StatusMessage = exception.Message));
     }
 
-    /// <summary>Builds the summary line.</summary>
-    /// <param name="visible">The number of visible cards.</param>
-    /// <returns>The summary text.</returns>
-    private string BuildSummary(int visible)
+    /// <summary>Refreshes the columns, summary and team workloads from the current cards.</summary>
+    private void RefreshBoard()
     {
-        var total = _cards.Count;
-        var overdue = _cards.Items.Count(static card => card.IsOverdue);
-        var blocked = _cards.Items.Count(static card => card.IsBlocked && card.Status != WorkItemStatus.Done);
-        return string.Create(CultureInfo.CurrentCulture, $"Showing {visible} of {total} cards. {overdue} overdue, {blocked} blocked.");
+        var cards = _cards.Values.Where(BuildFilter(SearchText, SelectedAssignee, ShowBlockedOnly));
+        var ordered = SortMode switch
+        {
+            BoardSortMode.DueDate => cards.OrderBy(static card => card.DueOn ?? DateOnly.MaxValue).ThenByDescending(static card => card.Priority),
+            BoardSortMode.Points => cards.OrderByDescending(static card => card.Points).ThenByDescending(static card => card.Priority),
+            BoardSortMode.Recent => cards.OrderByDescending(static card => card.UpdatedAt),
+            _ => cards.OrderByDescending(static card => card.Priority).ThenBy(static card => card.DueOn ?? DateOnly.MaxValue),
+        };
+        var visible = ordered.ThenBy(static card => card.Id).ToArray();
+
+        foreach (var column in Columns)
+        {
+            column.UpdateCards(visible);
+        }
+
+        var overdue = _cards.Values.Count(static card => card.IsOverdue);
+        var blocked = _cards.Values.Count(static card => card.IsBlocked && card.Status != WorkItemStatus.Done);
+        SummaryText = string.Create(CultureInfo.CurrentCulture, $"Showing {visible.Length} of {_cards.Count} cards. {overdue} overdue, {blocked} blocked.");
+        UpdateWorkloads();
     }
 
     /// <summary>Recalculates the open points of every team member.</summary>
-    /// <param name="query">A snapshot of the cache.</param>
-    private void UpdateWorkloads(IQuery<WorkItemViewModel, int> query)
+    private void UpdateWorkloads()
     {
         foreach (var workload in Workloads)
         {
-            workload.Update(query.Items
+            workload.Update(_cards.Values
                 .Where(card => card.Status != WorkItemStatus.Done && string.Equals(card.Owner, workload.MemberId, StringComparison.Ordinal))
                 .Sum(static card => card.Points));
         }
@@ -335,7 +309,12 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
         try
         {
             var items = await _service.LoadAsync(cancellationToken).ConfigureAwait(true);
-            _cards.Edit(updater => updater.AddOrUpdate(items.Select(CreateCard)));
+            foreach (var item in items)
+            {
+                _cards[item.Id] = CreateCard(item);
+            }
+
+            _cardMembershipChanged.OnNext(Unit.Default);
             StatusMessage = string.Create(CultureInfo.CurrentCulture, $"Loaded {items.Count} cards.");
         }
         catch (BoardUnavailableException exception)
@@ -430,7 +409,8 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
         try
         {
             var created = await _service.CreateAsync(draft, cancellationToken).ConfigureAwait(true);
-            _cards.AddOrUpdate(CreateCard(created));
+            _cards[created.Id] = CreateCard(created);
+            _cardMembershipChanged.OnNext(Unit.Default);
             NewCardTitle = string.Empty;
             Post($"You added \"{created.Title}\" to the backlog.");
             StatusMessage = "Card created.";
@@ -446,7 +426,7 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
     /// <returns>A task that completes when the edit is stored.</returns>
     private async Task SimulateLagAsync(CancellationToken cancellationToken)
     {
-        var target = _cards.Items
+        var target = _cards.Values
             .Where(static card => card.Status == WorkItemStatus.InProgress && !card.IsBlocked)
             .MinBy(static card => card.Id);
         if (target is null)
@@ -464,19 +444,19 @@ public sealed class BoardViewModel : ReactiveObject, IRoutableViewModel, IActiva
     /// <param name="change">The change the service published.</param>
     private void ApplyRemoteChange(BoardChange change)
     {
-        var existing = _cards.Lookup(change.Item.Id);
-        if (existing.HasValue)
+        if (_cards.TryGetValue(change.Item.Id, out var existing))
         {
-            if (change.Item.Revision <= existing.Value.Revision)
+            if (change.Item.Revision <= existing.Revision)
             {
                 return;
             }
 
-            existing.Value.Apply(change.Item);
+            existing.Apply(change.Item);
         }
         else
         {
-            _cards.AddOrUpdate(CreateCard(change.Item));
+            _cards[change.Item.Id] = CreateCard(change.Item);
+            _cardMembershipChanged.OnNext(Unit.Default);
         }
 
         var author = _team.TryGetValue(change.AuthorId, out var member) ? member.Name : change.AuthorId;

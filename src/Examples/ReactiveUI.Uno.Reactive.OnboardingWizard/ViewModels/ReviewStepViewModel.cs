@@ -49,9 +49,9 @@ public sealed class ReviewStepViewModel : WizardStepViewModel, IActivatableViewM
         _earlierSteps = earlierSteps;
         _plan = plan;
 
-        _ = this.ValidationRule(vm => vm.AcceptTerms, static accepted => accepted, "Accept the terms to create the workspace.");
+        Validate(nameof(AcceptTerms), this.WhenAnyValue(static vm => vm.AcceptTerms), "Accept the terms to create the workspace.");
 
-        var canCreate = ValidationContext.Valid.CombineLatest(this.WhenAnyValue(static vm => vm.IsComplete), static (valid, complete) => valid && !complete);
+        var canCreate = Valid.CombineLatest(this.WhenAnyValue(static vm => vm.IsComplete), static (valid, complete) => valid && !complete);
         Provision = ReactiveCommand.CreateFromTask(ProvisionAsync, canCreate);
         _isProvisioning = Provision.IsExecuting.ToProperty(this, static vm => vm.IsProvisioning);
 

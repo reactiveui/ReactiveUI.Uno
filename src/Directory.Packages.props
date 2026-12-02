@@ -45,7 +45,5 @@
   <!-- Example projects only -->
   <ItemGroup>
     <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.1.0" />
-    <PackageVersion Include="DynamicData" Version="9.5.0" />
-    <PackageVersion Include="ReactiveUI.Validation.Reactive" Version="9.0.0" />
   </ItemGroup>
 </Project>

@@ -39,7 +39,7 @@ public sealed partial class InviteRowView : InviteRowViewBase
             _ = this.Bind(ViewModel, static vm => vm.Email, static view => view.EmailBox.Text).DisposeWith(disposables);
             _ = this.Bind(ViewModel, static vm => vm.Role, static view => view.RoleBox.SelectedItem, static role => role, static item => (InviteRole)item!).DisposeWith(disposables);
             _ = this.BindCommand(ViewModel, static vm => vm.Remove, static view => view.RemoveButton).DisposeWith(disposables);
-            _ = this.BindValidation(ViewModel, vm => vm.Email, view => view.EmailError.Text).DisposeWith(disposables);
+            _ = ViewModel?.BindError(nameof(InviteViewModel.Email), message => EmailError.Text = message).DisposeWith(disposables);
         });
     }
 

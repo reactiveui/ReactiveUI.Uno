@@ -6,7 +6,7 @@ namespace ReactiveUI.Uno.Reactive.OnboardingWizard.ViewModels;
 
 /// <summary>Represents one person to invite. It validates its own email address and removes itself on request.</summary>
 [System.Diagnostics.DebuggerDisplay("InviteViewModel: {Email}")]
-public sealed class InviteViewModel : ReactiveValidationObject
+public sealed class InviteViewModel : WizardValidationObject
 {
     /// <summary>Initializes a new instance of the <see cref="InviteViewModel"/> class.</summary>
     /// <param name="email">The email address to start with.</param>
@@ -18,7 +18,7 @@ public sealed class InviteViewModel : ReactiveValidationObject
 
         Email = email;
         Remove = ReactiveCommand.Create(() => remove(this));
-        _ = this.ValidationRule(vm => vm.Email, InputRules.IsEmail, "Enter a valid email address.");
+        Validate(nameof(Email), this.WhenAnyValue(static vm => vm.Email, InputRules.IsEmail), "Enter a valid email address.");
     }
 
     /// <summary>Gets the command that removes this row.</summary>

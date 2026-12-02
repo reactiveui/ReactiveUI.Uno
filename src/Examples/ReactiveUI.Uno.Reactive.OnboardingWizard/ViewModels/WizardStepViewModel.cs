@@ -8,7 +8,7 @@ namespace ReactiveUI.Uno.Reactive.OnboardingWizard.ViewModels;
 
 /// <summary>Serves as a base class for the steps of the wizard. Each step validates its own fields.</summary>
 [System.Diagnostics.DebuggerDisplay("WizardStepViewModel: {Title}")]
-public abstract class WizardStepViewModel : ReactiveValidationObject, IRoutableViewModel
+public abstract class WizardStepViewModel : WizardValidationObject, IRoutableViewModel
 {
     /// <summary>Initializes a new instance of the <see cref="WizardStepViewModel"/> class.</summary>
     /// <param name="hostScreen">The screen that hosts the route.</param>
@@ -41,7 +41,7 @@ public abstract class WizardStepViewModel : ReactiveValidationObject, IRoutableV
     public virtual IObservable<Unit> Edited => Changed.Select(static _ => Unit.Default);
 
     /// <summary>Gets a sequence that tells whether the person can move on: the fields are valid and no lookup is running.</summary>
-    public IObservable<bool> CanContinue => Busy.CombineLatest(ValidationContext.Valid, static (busy, valid) => valid && !busy);
+    public IObservable<bool> CanContinue => Busy.CombineLatest(Valid, static (busy, valid) => valid && !busy);
 
     /// <summary>Copies the fields of the step into saved progress.</summary>
     /// <param name="progress">The progress to extend.</param>
