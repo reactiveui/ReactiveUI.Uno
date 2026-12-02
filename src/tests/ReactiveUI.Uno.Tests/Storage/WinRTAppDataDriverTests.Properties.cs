@@ -30,13 +30,13 @@ public partial class WinRTAppDataDriverTests
 
     /// <summary>Generates hostile strings biased toward line breaks, byte order marks, whitespace and surrogates.</summary>
     private static readonly Gen<string> HostileGen = Gen
-        .OneOf('\n', '\r', ByteOrderMark, ' ', '\t', ' ', ' ', 'a', '<', '\uD800', '\uDC00', 'Z')
+        .OneOf('\n', '\r', ByteOrderMark, ' ', '\t', '\u00A0', '\u2003', 'a', '<', '\uD800', '\uDC00', 'Z')
         .Array[0, MaxHostileLength]
         .Select(static chars => new string(chars));
 
     /// <summary>Generates strings made only of whitespace characters, including carriage returns.</summary>
     private static readonly Gen<string> BlankGen = Gen
-        .OneOf(' ', '\t', '\r', ' ', ' ', ' ', ' ')
+        .OneOf(' ', '\t', '\r', '\u00A0', '\u2000', '\u2003', '\u200A')
         .Array[0, MaxHostileLength]
         .Select(static chars => new string(chars));
 
