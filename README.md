@@ -559,8 +559,6 @@ IObservable<Unit> saved = new WinRTAppDataDriver()
     .SaveState(state, AppStateJsonContext.Default.AppState);
 ```
 
-SQLite Studio uses the generated JSON contract for a string. Open the command bar menu to save a query draft, restore it after editing or clear it from storage. [Query draft commands](src/Examples/ReactiveUI.Uno.SQLiteStudio/Presentation/MainViewModel.cs)
-
 For existing DataContract XML state, reference `ReactiveUI.Uno.Unsafe` or `ReactiveUI.Uno.Unsafe.Reactive` to use the legacy driver.
 
 ```csharp
@@ -611,7 +609,6 @@ Examples live under `src/Examples` and are not included in package coverage.
 
 | Example | Package | What it demonstrates |
 | --- | --- | --- |
-| `ReactiveUI.Uno.SQLiteStudio` | `ReactiveUI.Uno` | Lean Primitives usage, `WithUno(Window)`, service registration, `ReactiveCommand`, `RaiseAndSetIfChanged`, code-built Uno views, `WhenActivated`, `Bind`, `BindCommand`, `OneWayBind`, SQLite operations, CSV export, and unpacked desktop/window startup patterns. |
 | `ReactiveUI.Uno.Reactive.IoTDashboard` | `ReactiveUI.Uno.Reactive` | Rx-compatible package usage, live local telemetry, `Observable.Interval`, `Publish().RefCount()`, `ReactiveObject`, `ReactiveCommand`, `ObservableAsPropertyHelper`, `Interaction`, `WhenActivated`, command binding, one-way and two-way binding, main-thread observation, and disposal of subscriptions and commands. |
 
 The IoT dashboard shows the `.Reactive` package in a live-data scenario:
