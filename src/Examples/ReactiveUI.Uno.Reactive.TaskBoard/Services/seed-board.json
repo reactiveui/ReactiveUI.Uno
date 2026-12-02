@@ -1,0 +1,35 @@
+{
+  "team": [
+    { "id": "dana", "name": "Dana Whitfield", "initials": "DW", "capacity": 13 },
+    { "id": "marcus", "name": "Marcus Chen", "initials": "MC", "capacity": 13 },
+    { "id": "priya", "name": "Priya Nair", "initials": "PN", "capacity": 10 },
+    { "id": "tomas", "name": "Tomas Alvarez", "initials": "TA", "capacity": 8 },
+    { "id": "hannah", "name": "Hannah Brooks", "initials": "HB", "capacity": 8 }
+  ],
+  "items": [
+    { "id": 101, "title": "Stream the invoice export instead of buffering it", "owner": "marcus", "priority": "Critical", "status": "InProgress", "points": 8, "dueInDays": 1, "blocked": false },
+    { "id": 102, "title": "Fix the flaky login test on CI", "owner": "priya", "priority": "High", "status": "InProgress", "points": 3, "dueInDays": 2, "blocked": false },
+    { "id": 103, "title": "Empty state for the reports page", "owner": "hannah", "priority": "Medium", "status": "InReview", "points": 3, "dueInDays": 3, "blocked": false },
+    { "id": 104, "title": "Rotate the signing keys", "owner": "tomas", "priority": "High", "status": "Backlog", "points": 5, "dueInDays": 6, "blocked": true },
+    { "id": 105, "title": "Add audit logging to role changes", "owner": "dana", "priority": "High", "status": "InProgress", "points": 5, "dueInDays": 4, "blocked": false },
+    { "id": 106, "title": "Move image uploads to direct-to-storage", "owner": "marcus", "priority": "Medium", "status": "Backlog", "points": 8, "dueInDays": null, "blocked": false },
+    { "id": 107, "title": "Dark mode for the settings screen", "owner": "hannah", "priority": "Low", "status": "Backlog", "points": 2, "dueInDays": null, "blocked": false },
+    { "id": 108, "title": "Localize the billing emails", "owner": "priya", "priority": "Medium", "status": "Backlog", "points": 3, "dueInDays": 10, "blocked": false },
+    { "id": 109, "title": "Upgrade the SQL driver", "owner": "tomas", "priority": "Medium", "status": "InReview", "points": 2, "dueInDays": null, "blocked": false },
+    { "id": 110, "title": "Handle expired sessions in the mobile app", "owner": "dana", "priority": "Critical", "status": "InReview", "points": 5, "dueInDays": 0, "blocked": false },
+    { "id": 111, "title": "Add pagination to the audit trail", "owner": "marcus", "priority": "Medium", "status": "Done", "points": 3, "dueInDays": null, "blocked": false },
+    { "id": 112, "title": "Cache the permission lookups", "owner": "priya", "priority": "High", "status": "Done", "points": 5, "dueInDays": null, "blocked": false },
+    { "id": 113, "title": "Remove the legacy webhook endpoint", "owner": "tomas", "priority": "Low", "status": "Done", "points": 1, "dueInDays": null, "blocked": false },
+    { "id": 114, "title": "Write the on-call runbook for the queue workers", "owner": "dana", "priority": "Medium", "status": "Backlog", "points": 3, "dueInDays": 7, "blocked": false },
+    { "id": 115, "title": "Accessible focus order in the checkout form", "owner": "hannah", "priority": "High", "status": "InProgress", "points": 2, "dueInDays": 2, "blocked": false },
+    { "id": 116, "title": "Rate limit the public search API", "owner": "marcus", "priority": "High", "status": "Backlog", "points": 5, "dueInDays": 8, "blocked": false },
+    { "id": 117, "title": "Replace the CSV parser", "owner": "dana", "priority": "Medium", "status": "Backlog", "points": 3, "dueInDays": null, "blocked": false },
+    { "id": 118, "title": "Document the retry policy", "owner": "priya", "priority": "Low", "status": "Backlog", "points": 1, "dueInDays": null, "blocked": false },
+    { "id": 119, "title": "Investigate the memory growth in the nightly job", "owner": "tomas", "priority": "High", "status": "InProgress", "points": 5, "dueInDays": 5, "blocked": false },
+    { "id": 120, "title": "Customer SSO: map groups to roles", "owner": "dana", "priority": "Critical", "status": "Backlog", "points": 8, "dueInDays": 9, "blocked": true },
+    { "id": 121, "title": "Trim the dashboard bundle", "owner": "hannah", "priority": "Medium", "status": "Done", "points": 2, "dueInDays": null, "blocked": false },
+    { "id": 122, "title": "Backfill missing invoice tax rates", "owner": "marcus", "priority": "High", "status": "InReview", "points": 3, "dueInDays": 1, "blocked": false },
+    { "id": 123, "title": "Spike: offline mode for the field app", "owner": "dana", "priority": "Low", "status": "Backlog", "points": 5, "dueInDays": null, "blocked": false },
+    { "id": 124, "title": "Triage the support backlog", "owner": null, "priority": "Medium", "status": "Backlog", "points": 2, "dueInDays": 4, "blocked": false }
+  ]
+}

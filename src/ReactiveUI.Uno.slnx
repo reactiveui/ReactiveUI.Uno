@@ -1,9 +1,8 @@
 <Solution>
   <Folder Name="/Examples/">
+    <Project Path="Examples/ReactiveUI.Uno.Reactive.OnboardingWizard/ReactiveUI.Uno.Reactive.OnboardingWizard.csproj" />
+    <Project Path="Examples/ReactiveUI.Uno.Reactive.TaskBoard/ReactiveUI.Uno.Reactive.TaskBoard.csproj" />
     <Project Path="Examples/ReactiveUI.Uno.Reactive.IoTDashboard/ReactiveUI.Uno.Reactive.IoTDashboard.csproj">
-      <Deploy Solution="Debug|*" />
-    </Project>
-    <Project Path="Examples/ReactiveUI.Uno.SQLiteStudio/ReactiveUI.Uno.SQLiteStudio.csproj">
       <Deploy Solution="Debug|*" />
     </Project>
   </Folder>
