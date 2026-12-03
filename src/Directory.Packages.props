@@ -16,10 +16,10 @@
     <PackageVersion Include="ReactiveUI.Reactive" Version="28.0.0" />
     <PackageVersion Include="ReactiveUI.Unsafe" Version="28.0.0" />
     <PackageVersion Include="ReactiveUI.Unsafe.Reactive" Version="28.0.0" />
-    <PackageVersion Include="ReactiveUI.Primitives" Version="10.2.4" />
-    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="10.2.4" />
-    <PackageVersion Include="ReactiveUI.Primitives.Blazor" Version="10.2.4" />
-    <PackageVersion Include="ReactiveUI.Primitives.Blazor.Reactive" Version="10.2.4" />
+    <PackageVersion Include="ReactiveUI.Primitives" Version="10.3.0" />
+    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="10.3.0" />
+    <PackageVersion Include="ReactiveUI.Primitives.Blazor" Version="10.3.0" />
+    <PackageVersion Include="ReactiveUI.Primitives.Blazor.Reactive" Version="10.3.0" />
     <PackageVersion Include="ReactiveUI.Binding.Uno" Version="12.1.0" />
     <PackageVersion Include="ReactiveUI.Binding.Uno.Reactive" Version="12.1.0" />
     <PackageVersion Include="Splat" Version="22.0.1" />
