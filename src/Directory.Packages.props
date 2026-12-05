@@ -22,7 +22,7 @@
     <PackageVersion Include="ReactiveUI.Primitives.Blazor.Reactive" Version="10.3.0" />
     <PackageVersion Include="ReactiveUI.Binding.Uno" Version="12.1.0" />
     <PackageVersion Include="ReactiveUI.Binding.Uno.Reactive" Version="12.1.0" />
-    <PackageVersion Include="Splat" Version="22.0.1" />
+    <PackageVersion Include="Splat" Version="22.1.1" />
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
