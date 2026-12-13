@@ -23,7 +23,7 @@
     <PackageVersion Include="ReactiveUI.Binding.Uno" Version="12.2.0" />
     <PackageVersion Include="ReactiveUI.Binding.Uno.Reactive" Version="12.2.0" />
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
     <PackageVersion Include="StyleSharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)" />
     <PackageVersion Include="PerformanceSharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)" />
