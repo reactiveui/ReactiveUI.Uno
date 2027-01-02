@@ -7,4 +7,5 @@ using ReactiveUI.Uno.Reactive.IoTDashboard.ViewModels;
 namespace ReactiveUI.Uno.Reactive.IoTDashboard.Views;
 
 /// <summary>Serves as a base class for device-card views bound to <see cref="DeviceTileViewModel"/>.</summary>
+[ExcludeFromViewRegistration]
 public class DeviceCardViewBase : ReactiveUserControl<DeviceTileViewModel>;

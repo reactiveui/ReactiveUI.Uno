@@ -7,4 +7,5 @@ using ReactiveUI.Uno.Reactive.OnboardingWizard.ViewModels;
 namespace ReactiveUI.Uno.Reactive.OnboardingWizard.Views;
 
 /// <summary>Serves as a base class for invite rows bound to <see cref="InviteViewModel"/>.</summary>
+[ExcludeFromViewRegistration]
 public class InviteRowViewBase : ReactiveUserControl<InviteViewModel>;

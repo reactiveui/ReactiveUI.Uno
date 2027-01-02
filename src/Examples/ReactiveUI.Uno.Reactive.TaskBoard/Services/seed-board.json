@@ -1,4 +1,5 @@
 {
+  "currentUserId": "dana",
   "team": [
     { "id": "dana", "name": "Dana Whitfield", "initials": "DW", "capacity": 13 },
     { "id": "marcus", "name": "Marcus Chen", "initials": "MC", "capacity": 13 },

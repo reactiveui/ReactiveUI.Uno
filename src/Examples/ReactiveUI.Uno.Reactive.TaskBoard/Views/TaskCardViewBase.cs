@@ -7,4 +7,5 @@ using ReactiveUI.Uno.Reactive.TaskBoard.ViewModels;
 namespace ReactiveUI.Uno.Reactive.TaskBoard.Views;
 
 /// <summary>Serves as a base class for card views bound to <see cref="WorkItemViewModel"/>.</summary>
+[ExcludeFromViewRegistration]
 public class TaskCardViewBase : ReactiveUserControl<WorkItemViewModel>;
