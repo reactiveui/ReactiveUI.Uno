@@ -7,4 +7,5 @@ using ReactiveUI.Uno.Reactive.OnboardingWizard.ViewModels;
 namespace ReactiveUI.Uno.Reactive.OnboardingWizard.Views;
 
 /// <summary>Serves as a base class for wizard views bound to <see cref="WizardViewModel"/>.</summary>
+[ExcludeFromViewRegistration]
 public class WizardViewBase : ReactiveUserControl<WizardViewModel>;

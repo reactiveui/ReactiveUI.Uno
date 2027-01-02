@@ -6,8 +6,9 @@ using ReactiveUI.Uno.Reactive.TaskBoard.Models;
 
 namespace ReactiveUI.Uno.Reactive.TaskBoard.Services;
 
-/// <summary>Holds the team and the work items stored in the embedded seed file.</summary>
+/// <summary>Holds the current user, the team and the work items stored in the embedded seed file.</summary>
+/// <param name="CurrentUserId">The identifier of the person using the board.</param>
 /// <param name="Team">The people on the team.</param>
 /// <param name="Items">The work items the board starts with.</param>
 [System.Diagnostics.DebuggerDisplay("SeedDocument: {Items}")]
-public sealed record SeedDocument(TeamMember[] Team, SeedItem[] Items);
+public sealed record SeedDocument(string CurrentUserId, TeamMember[] Team, SeedItem[] Items);

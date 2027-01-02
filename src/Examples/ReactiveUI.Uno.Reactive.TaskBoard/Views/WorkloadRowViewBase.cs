@@ -7,4 +7,5 @@ using ReactiveUI.Uno.Reactive.TaskBoard.ViewModels;
 namespace ReactiveUI.Uno.Reactive.TaskBoard.Views;
 
 /// <summary>Serves as a base class for workload rows bound to <see cref="WorkloadViewModel"/>.</summary>
+[ExcludeFromViewRegistration]
 public class WorkloadRowViewBase : ReactiveUserControl<WorkloadViewModel>;

@@ -12,16 +12,16 @@
     <RoslynCommonAnalyzersVersion>5.6.2</RoslynCommonAnalyzersVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="ReactiveUI" Version="28.1.0" />
-    <PackageVersion Include="ReactiveUI.Reactive" Version="28.1.0" />
-    <PackageVersion Include="ReactiveUI.Unsafe" Version="28.1.0" />
-    <PackageVersion Include="ReactiveUI.Unsafe.Reactive" Version="28.1.0" />
-    <PackageVersion Include="ReactiveUI.Primitives" Version="11.1.0" />
-    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="11.1.0" />
-    <PackageVersion Include="ReactiveUI.Primitives.Blazor" Version="11.1.0" />
-    <PackageVersion Include="ReactiveUI.Primitives.Blazor.Reactive" Version="11.1.0" />
-    <PackageVersion Include="ReactiveUI.Binding.Uno" Version="12.2.0" />
-    <PackageVersion Include="ReactiveUI.Binding.Uno.Reactive" Version="12.2.0" />
+    <PackageVersion Include="ReactiveUI" Version="29.0.1" />
+    <PackageVersion Include="ReactiveUI.Reactive" Version="29.0.1" />
+    <PackageVersion Include="ReactiveUI.Unsafe" Version="29.0.1" />
+    <PackageVersion Include="ReactiveUI.Unsafe.Reactive" Version="29.0.1" />
+    <PackageVersion Include="ReactiveUI.Primitives" Version="11.2.0" />
+    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="11.2.0" />
+    <PackageVersion Include="ReactiveUI.Primitives.Blazor" Version="11.2.0" />
+    <PackageVersion Include="ReactiveUI.Primitives.Blazor.Reactive" Version="11.2.0" />
+    <PackageVersion Include="ReactiveUI.Binding.Uno" Version="13.0.1" />
+    <PackageVersion Include="ReactiveUI.Binding.Uno.Reactive" Version="13.0.1" />
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
@@ -35,7 +35,7 @@
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-    <PackageVersion Include="TUnit" Version="1.92.1" />
+    <PackageVersion Include="TUnit" Version="1.96.0" />
     <PackageVersion Include="CsCheck" Version="5.0.2" />
   </ItemGroup>
 </Project>

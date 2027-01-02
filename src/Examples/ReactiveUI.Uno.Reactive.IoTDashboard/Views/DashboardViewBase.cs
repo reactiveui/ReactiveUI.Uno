@@ -7,4 +7,5 @@ using ReactiveUI.Uno.Reactive.IoTDashboard.ViewModels;
 namespace ReactiveUI.Uno.Reactive.IoTDashboard.Views;
 
 /// <summary>Serves as a base class for dashboard views bound to <see cref="DashboardViewModel"/>.</summary>
+[ExcludeFromViewRegistration]
 public class DashboardViewBase : ReactiveUserControl<DashboardViewModel>;
